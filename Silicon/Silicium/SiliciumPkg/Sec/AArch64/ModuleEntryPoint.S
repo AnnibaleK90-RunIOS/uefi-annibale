@@ -13,6 +13,10 @@
 .set CTRL_SPAN_BIT, BIT23
 
 ASM_FUNC (_ModuleEntryPoint)
+  // Keep the firmware's x0 (the device tree pointer) across the platform
+  // initialisation; x19 is callee-saved, so the calls below preserve it.
+  mov   x19, x0
+
   // Do Platform Specific Initialization
   bl    ASM_PFX (PlatformAssemblyInitialize)
 
@@ -50,14 +54,15 @@ ASM_PFX (MainEntryPoint):
   cmp   x0, x2
   b.lt  0b
 
-  // Set Jump Location
-  ldr   x0, =ASM_PFX (SecEntry)
+  // Pass the device tree pointer as SecEntry's first argument
+  mov   x0, x19
 
   // Clear Frame Pointer
   mov   x29, xzr
 
   // Jump to C Code
-  blr   x0
+  ldr   x16, =ASM_PFX (SecEntry)
+  blr   x16
 
   // Do Infinite Spin
   b     .

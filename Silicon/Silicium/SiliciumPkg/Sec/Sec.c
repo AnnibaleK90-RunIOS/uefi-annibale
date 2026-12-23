@@ -18,6 +18,16 @@
 
 #include "Sec.h"
 
+//
+// The device tree pointer the firmware passed in x0. UniXNURamDiskDxe
+// looks it up through this GUID to publish the payload volume.
+//
+STATIC CONST EFI_GUID  mEntryArgHobGuid = {
+  0xDAEE82E6, 0x8090, 0x4E72, { 0xBF, 0xB9, 0x78, 0xC1, 0x3C, 0xD4, 0xE3, 0x59 }
+};
+
+STATIC UINT64  mEntryArg = 0;
+
 #ifndef MDEPKG_NDEBUG
 STATIC
 VOID
@@ -118,6 +128,18 @@ SecMain (VOID)
     return;
   }
 
+  //
+  // Publish the device tree pointer the firmware handed over in x0.
+  //
+  if (mEntryArg != 0) {
+    UINT64  *EntryArg;
+
+    EntryArg = BuildGuidHob (&mEntryArgHobGuid, sizeof (UINT64));
+    if (EntryArg != NULL) {
+      *EntryArg = mEntryArg;
+    }
+  }
+
   // Build CPU HOB
   BuildCpuHob (ArmGetPhysicalAddressBits (), PcdGet8 (PcdPrePiCpuIoSize));
 
@@ -148,8 +170,12 @@ SecMain (VOID)
 }
 
 VOID
-SecEntry (VOID)
+SecEntry (
+  IN UINT64  Dtb
+  )
 {
+  mEntryArg = Dtb;
+
   // Disable Data Cache
   ArmDisableDataCache ();
 
