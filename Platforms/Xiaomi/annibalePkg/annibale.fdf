@@ -98,6 +98,10 @@ READ_LOCK_STATUS   = TRUE
   # IORT DT
   INF QcomPkg/Drivers/IortDtDxe/IortDtDxe.inf
 
+  # PMIC keypad for the UniXNU menu (PWR=Enter, VOL+=Up, VOL-=Down)
+  INF SiliciumPkg/Drivers/KeypadDeviceDxe/KeypadDeviceDxe.inf
+  INF SiliciumPkg/Drivers/KeypadDxe/KeypadDxe.inf
+
   # UniXNU boot manager and the XNU loader
   INF UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf
   INF UniXNUPkg/Application/UniXNU/UniXNU.inf

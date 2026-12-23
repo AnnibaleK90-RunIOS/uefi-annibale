@@ -84,6 +84,7 @@
   # Memory Libraries
   #
   MemoryMapLib|annibalePkg/Library/MemoryMapLib/MemoryMapLib.inf
+  KeypadDeviceLib|annibalePkg/Library/KeypadDeviceLib/KeypadDeviceLib.inf
 
   #
   # QCOM Libraries
@@ -103,3 +104,5 @@
   UniXNUPkg/Application/UniXNU/UniXNU.inf
   UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf
   DarwinBootPkg/Driver/DarwinBoot.inf
+  SiliciumPkg/Drivers/KeypadDeviceDxe/KeypadDeviceDxe.inf
+  SiliciumPkg/Drivers/KeypadDxe/KeypadDxe.inf
