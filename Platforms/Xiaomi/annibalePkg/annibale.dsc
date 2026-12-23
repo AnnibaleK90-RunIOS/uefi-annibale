@@ -67,7 +67,19 @@
   #
   gQcomPkgTokenSpaceGuid.PcdPlatformType|"LA"
 
+  #
+  # UniXNU
+  #
+  gUniXNUPkgTokenSpaceGuid.PcdUniXNUDeviceModel|"annibale"
+
 [LibraryClasses]
+  #
+  # UniXNU
+  #
+  UniXNULib|UniXNUPkg/Library/UniXNULib/UniXNULib.inf
+  FdtLib|MdePkg/Library/BaseFdtLib/BaseFdtLib.inf
+  HobLib|MdePkg/Library/DxeHobLib/DxeHobLib.inf
+
   #
   # Memory Libraries
   #
@@ -83,3 +95,11 @@
   # ACPI Tables
   #
   #annibale/AcpiTables.inf
+
+  #
+  # UniXNU boot manager and the XNU loader
+  #
+  UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf
+  UniXNUPkg/Application/UniXNU/UniXNU.inf
+  UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf
+  DarwinBootPkg/Driver/DarwinBoot.inf
